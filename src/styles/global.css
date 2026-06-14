@@ -1,0 +1,137 @@
+/* ============================================================================
+   SIGNAL — Design tokens & global styles
+   Palette restreinte : Ink (base) + Bone (contraste) + accent iridescent.
+   ========================================================================== */
+
+:root {
+  /* ---- Palette ---- */
+  --ink: #08080b;
+  --ink-soft: #0e0e13;
+  --bone: #edeae3;
+  --bone-dim: rgba(237, 234, 227, 0.55);
+  --bone-faint: rgba(237, 234, 227, 0.12);
+  --accent: #6e56f8;
+  --accent-2: #37e5c9;
+
+  /* ---- Type ---- */
+  --font-display: 'Clash Display', 'Arial Narrow', sans-serif;
+  --font-body: 'Space Grotesk', ui-monospace, monospace;
+
+  /* ---- Rythme ---- */
+  --gutter: clamp(1.25rem, 4vw, 4rem);
+  --maxw: 1600px;
+
+  /* ---- Easing partagés (jamais de linéaire brut) ---- */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background: var(--ink);
+  color: var(--bone);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  /* Lenis pilote le scroll : on désactive le smooth natif pour éviter le conflit. */
+  scroll-behavior: auto;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+/* On masque le curseur natif au profit du curseur custom (desktop only). */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  a,
+  button,
+  [data-magnetic] {
+    cursor: none;
+  }
+}
+
+/* ---- Typographie display ---- */
+.display {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: clamp(0.7rem, 0.9vw, 0.8rem);
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--bone-dim);
+}
+
+/* ---- Layout helpers ---- */
+.section {
+  position: relative;
+  width: 100%;
+  padding: clamp(6rem, 14vh, 12rem) var(--gutter);
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2.5rem;
+}
+.eyebrow::before {
+  content: '';
+  width: clamp(2rem, 4vw, 4rem);
+  height: 1px;
+  background: var(--accent);
+}
+
+/* ---- Reduced motion : on respecte les préférences système ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
