@@ -1,0 +1,14 @@
+.reveal {
+  /* Each word is a clip mask so its inner span can slide out from behind it. */
+}
+
+.reveal__word {
+  display: inline-flex;
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.reveal__word > span {
+  display: inline-block;
+  will-change: transform;
+}

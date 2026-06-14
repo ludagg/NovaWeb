@@ -1,0 +1,50 @@
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--gutter);
+  overflow: hidden;
+}
+
+.preloader__count {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(5rem, 22vw, 18rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: var(--bone);
+  display: flex;
+  align-items: baseline;
+  gap: 0.1em;
+}
+
+.preloader__count sup {
+  font-size: 0.18em;
+  color: var(--bone-dim);
+  letter-spacing: 0.2em;
+  align-self: flex-start;
+  margin-top: 0.6em;
+}
+
+.preloader__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-top: 1px solid var(--bone-faint);
+  padding-top: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+/* The accent bar that fills as assets load. */
+.preloader__bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform-origin: left;
+}
