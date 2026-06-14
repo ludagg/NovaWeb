@@ -4,11 +4,44 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#08080B" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta
       name="description"
       content="Ludovic — Software engineer & founder of LuvviX. Building ZeroAPI, UrbanOS and OnBuch from Douala to the world."
     />
     <title>Ludovic — SIGNAL</title>
+
+    <!-- Open Graph / social -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Ludovic — SIGNAL" />
+    <meta
+      property="og:description"
+      content="Software engineer & founder of LuvviX. ZeroAPI, UrbanOS, OnBuch — from Douala to the world."
+    />
+    <meta property="og:image" content="/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ludovic — SIGNAL" />
+    <meta
+      name="twitter:description"
+      content="Software engineer & founder of LuvviX. From Douala to the world."
+    />
+    <meta name="twitter:image" content="/og.png" />
+
+    <!-- Structured data: Person -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Ludovic",
+        "jobTitle": "Software Engineer",
+        "description": "Founder of LuvviX. Builder of ZeroAPI, UrbanOS and OnBuch.",
+        "address": { "@type": "PostalAddress", "addressLocality": "Douala", "addressCountry": "CM" },
+        "worksFor": { "@type": "Organization", "name": "LuvviX" },
+        "knowsAbout": ["Backend Engineering", "Real-time Systems", "Product Engineering", "WebGL"]
+      }
+    </script>
 
     <!-- Display + technical type, self-served by Fontshare. preconnect = faster first paint. -->
     <link rel="preconnect" href="https://api.fontshare.com" crossorigin />

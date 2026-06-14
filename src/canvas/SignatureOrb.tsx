@@ -4,6 +4,7 @@ import { shaderMaterial } from '@react-three/drei';
 import * as THREE from 'three';
 import { scrollState } from '../lib/scrollState';
 import { pointerState } from '../lib/pointerState';
+import { orbState } from '../lib/orbState';
 import vertexShader from './shaders/orb.vert.glsl';
 import fragmentShader from './shaders/orb.frag.glsl';
 
@@ -39,6 +40,7 @@ declare global {
 type OrbMaterialImpl = THREE.ShaderMaterial & {
   uTime: number;
   uDistort: number;
+  uFrequency: number;
   uShift: number;
   uMouse: THREE.Vector3;
 };
@@ -63,7 +65,8 @@ export function SignatureOrb({ detail = 64 }: SignatureOrbProps) {
     // Clamp delta so a dropped frame can't make the animation jump.
     const dt = Math.min(delta, 1 / 30);
 
-    mat.uTime += dt;
+    // Time advances faster in higher-energy sections (orbState.speed).
+    mat.uTime += dt * orbState.speed;
 
     // --- Mouse reactivity -------------------------------------------------
     // pointerState is the global normalised cursor (-1..1). Ease the material's
@@ -76,13 +79,13 @@ export function SignatureOrb({ detail = 64 }: SignatureOrbProps) {
     mesh.rotation.x = THREE.MathUtils.lerp(mesh.rotation.x, pointerState.y * 0.25, 1 - Math.pow(0.002, dt));
     mesh.rotation.z = THREE.MathUtils.lerp(mesh.rotation.z, -pointerState.x * 0.2, 1 - Math.pow(0.002, dt));
 
-    // --- Scroll reactivity ------------------------------------------------
-    // Energy = scroll progress + a kick from scroll velocity. Drives both the
-    // amount of distortion and the violet→cyan hue slide (uShift).
-    const energy = scrollState.progress + Math.min(Math.abs(scrollState.velocity) * 0.04, 0.4);
-    const targetDistort = 0.28 + energy * 0.5;
-    mat.uDistort = THREE.MathUtils.lerp(mat.uDistort, targetDistort, 1 - Math.pow(0.01, dt));
-    mat.uShift = THREE.MathUtils.lerp(mat.uShift, scrollState.progress, 1 - Math.pow(0.02, dt));
+    // --- Section-driven identity + scroll kick ----------------------------
+    // orbState is tweened per-section by useOrbDirector; a velocity kick adds
+    // a momentary surge of energy while scrolling fast.
+    const kick = Math.min(Math.abs(scrollState.velocity) * 0.05, 0.35);
+    mat.uDistort = THREE.MathUtils.lerp(mat.uDistort, orbState.distort + kick, 1 - Math.pow(0.01, dt));
+    mat.uFrequency = THREE.MathUtils.lerp(mat.uFrequency, orbState.frequency, 1 - Math.pow(0.05, dt));
+    mat.uShift = THREE.MathUtils.lerp(mat.uShift, orbState.shift, 1 - Math.pow(0.02, dt));
   });
 
   return (
