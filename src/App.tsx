@@ -11,6 +11,7 @@ import { Projects } from './sections/Projects';
 import { Skills } from './sections/Skills';
 import { Contact } from './sections/Contact';
 import { useSmoothScroll } from './lib/useSmoothScroll';
+import { useOrbDirector } from './lib/useOrbDirector';
 import { usePointerTracking } from './lib/pointerState';
 import './styles/app.css';
 import './sections/sections.css';
@@ -23,6 +24,7 @@ export default function App() {
 
   usePointerTracking();
   useSmoothScroll(ready);
+  useOrbDirector(ready);
 
   // Lock the page while the preloader is on screen.
   useEffect(() => {

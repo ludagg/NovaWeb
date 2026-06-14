@@ -9,15 +9,23 @@
 #include ./lib/simplex.glsl
 
 uniform float uTime;
-uniform float uHover;   // 0..1 eased hover amount
-uniform vec2  uMouse;   // -1..1 cursor within the card
+uniform float uHover;     // 0..1 eased hover amount
+uniform vec2  uMouse;     // -1..1 cursor within the card
 uniform vec3  uTintA;
 uniform vec3  uTintB;
+uniform sampler2D uMap;   // real project image (when provided)
+uniform float uHasMap;    // 1.0 = sample uMap, 0.0 = procedural fallback
 
 varying vec2 vUv;
 
-// Sample the procedural artwork at a given uv (used 3x for RGB split).
+// Sample the card artwork at a given uv (called 3x for the RGB split).
+// Uses the real image when one is supplied, else a procedural gradient.
 vec3 artwork(vec2 uv) {
+  if (uHasMap > 0.5) {
+    return texture2D(uMap, clamp(uv, 0.0, 1.0)).rgb;
+  }
+
+  // --- Procedural fallback --------------------------------------------------
   // Animated flow field warps the gradient axis.
   float flow = snoise(vec3(uv * 2.2, uTime * 0.15));
   float g = uv.x + uv.y * 0.4 + flow * 0.35;
@@ -25,7 +33,11 @@ vec3 artwork(vec2 uv) {
 
   // Fine grain of brighter veins.
   float veins = smoothstep(0.55, 0.95, snoise(vec3(uv * 6.0, uTime * 0.2)));
-  return base + veins * 0.12;
+  base += veins * 0.12;
+
+  // Faint "UI" scanlines so the surface reads like a product screen.
+  float lines = 0.04 * sin(uv.y * 220.0);
+  return base + lines;
 }
 
 void main() {

@@ -8,6 +8,12 @@ export interface Project {
   metric: string;
   /** Accent gradient used by the card's distortion shader fallback. */
   tint: [string, string];
+  /**
+   * Real project screenshot, distorted by the hover shader. Drop files in
+   * `public/projects/` and set e.g. `image: '/projects/zeroapi.jpg'`.
+   * When omitted, a procedural gradient is rendered instead.
+   */
+  image?: string;
 }
 
 export const projects: Project[] = [

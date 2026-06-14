@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { Canvas } from '@react-three/fiber';
+import { Canvas, useFrame } from '@react-three/fiber';
 import { AdaptiveDpr, Environment } from '@react-three/drei';
 import {
   EffectComposer,
@@ -14,6 +14,29 @@ import * as THREE from 'three';
 import { SignatureOrb } from './SignatureOrb';
 import { Particles } from './Particles';
 import { useIsMobile } from '../lib/useMediaQuery';
+import { scrollState } from '../lib/scrollState';
+import { pointerState } from '../lib/pointerState';
+
+/**
+ * Scrubbed camera: a gentle dolly-out across the page plus a subtle parallax
+ * toward the cursor. Always looks at the orb, so the framing stays composed.
+ */
+function CameraRig() {
+  useFrame((state, delta) => {
+    const dt = Math.min(delta, 1 / 30);
+    const p = scrollState.progress;
+    // Dolly back and drift down a touch as the page scrolls.
+    const targetZ = 4.2 + p * 1.4;
+    const targetY = pointerState.y * 0.25 - p * 0.3;
+    const targetX = pointerState.x * 0.35;
+    const k = 1 - Math.pow(0.015, dt);
+    state.camera.position.x += (targetX - state.camera.position.x) * k;
+    state.camera.position.y += (targetY - state.camera.position.y) * k;
+    state.camera.position.z += (targetZ - state.camera.position.z) * k;
+    state.camera.lookAt(0, 0, 0);
+  });
+  return null;
+}
 
 /**
  * The persistent WebGL layer. Fixed behind the DOM; the orb floats centre-stage
@@ -45,8 +68,9 @@ export function Scene() {
         {/* Subtle environment reflections refine the obsidian look. */}
         <Environment preset="night" />
 
+        <CameraRig />
         <SignatureOrb detail={isMobile ? 24 : 64} />
-        <Particles count={isMobile ? 250 : 600} />
+        <Particles count={isMobile ? 700 : 2000} />
       </Suspense>
 
       {/* ---- Post-processing ---- */}

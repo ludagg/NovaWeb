@@ -62,7 +62,12 @@ function ProjectCard({ project, i }: { project: Project; i: number }) {
     >
       <div className="card__inner">
         <div className="card__media">
-          <ProjectVisual tint={project.tint} hoverRef={hoverRef} mouseRef={mouseRef} />
+          <ProjectVisual
+            tint={project.tint}
+            image={project.image}
+            hoverRef={hoverRef}
+            mouseRef={mouseRef}
+          />
           <span className="card__index display">{project.index}</span>
         </div>
 
